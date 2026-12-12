@@ -1,0 +1,64 @@
+/* Ten visual identities: ornament, card treatment and type behaviour per theme.
+   Colours and fonts come from the spreadsheet as CSS variables. */
+.deco { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.deco::before, .deco::after { content: ""; position: absolute; inset: 0; }
+
+/* filigree - Royal Gold */
+.deco-filigree .corner, .deco-floral .corner { position: absolute; width: clamp(80px, 18vw, 180px); height: auto; aspect-ratio: 1; }
+.corner.tl { top: 6px; left: 6px; } .corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); } .corner.br { bottom: 6px; right: 6px; transform: scale(-1); }
+.theme-royal-gold .title { background: linear-gradient(100deg, var(--primary) 20%, var(--secondary) 45%, var(--primary) 70%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; text-transform: uppercase; letter-spacing: .04em; }
+@keyframes shine { to { background-position: -220% 0; } }
+
+/* hearts - Romantic Pink */
+.deco-hearts .blob { position: absolute; width: 90px; height: 90px; opacity: .16; background: var(--primary); clip-path: polygon(50% 100%, 8% 55%, 0 32%, 6% 12%, 24% 2%, 40% 7%, 50% 22%, 60% 7%, 76% 2%, 94% 12%, 100% 32%, 92% 55%); }
+.theme-romantic-pink .title, .theme-romantic-pink .heading { font-weight: 400; }
+.theme-romantic-pink .title { font-size: 1.15em; color: var(--primary); }
+
+/* velvet - Midnight Red */
+.deco-velvet::before { background: repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0, rgba(120,0,20,.18) 34px, rgba(0,0,0,.55) 68px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); mask-image: linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); }
+.deco-velvet::after { background: radial-gradient(ellipse at 50% 108%, rgba(255,140,80,.28), transparent 55%); }
+.theme-midnight-red .title { font-style: italic; text-shadow: 0 4px 30px rgba(224,54,76,.7); }
+
+/* clouds - Dreamy Purple */
+.deco-clouds .blob { position: absolute; width: 320px; height: 130px; border-radius: 50%; background: #fff; filter: blur(34px); opacity: .75; animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(70px); } }
+.theme-dreamy-purple .title { background: linear-gradient(90deg, var(--primary), #d63fae); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* starfield - Galaxy Blue */
+.deco-starfield::before { background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 120px, #bcd6ff, transparent), radial-gradient(1px 1px at 150px 60px, #fff, transparent), radial-gradient(2px 2px at 60px 170px, #e3d0ff, transparent); background-size: 200px 210px; opacity: .8; }
+.deco-starfield::after { background: radial-gradient(ellipse at 15% 80%, rgba(178,141,255,.28), transparent 45%), radial-gradient(ellipse at 85% 35%, rgba(90,200,255,.2), transparent 40%); }
+.theme-galaxy-blue .title, .theme-galaxy-blue .heading { text-transform: uppercase; letter-spacing: .08em; text-shadow: 0 0 22px color-mix(in srgb, var(--primary) 70%, transparent); font-size-adjust: .5; }
+
+/* bubbles - Pastel Dream */
+.deco-bubbles .blob { position: absolute; width: 150px; height: 150px; border-radius: 42% 58% 60% 40%; opacity: .32; background: var(--secondary); animation: morph 14s ease-in-out infinite alternate; }
+.deco-bubbles .blob:nth-child(odd) { background: var(--primary); opacity: .22; }
+@keyframes morph { to { border-radius: 60% 40% 38% 62%; transform: rotate(40deg) scale(1.15); } }
+.theme-pastel-dream .card { border-radius: 36px; }
+
+.blob.b0 { top: 6%; left: 4%; } .blob.b1 { top: 16%; right: -4%; transform: scale(1.3) rotate(18deg); }
+.blob.b2 { top: 46%; left: -6%; transform: scale(.7) rotate(-20deg); } .blob.b3 { top: 62%; right: 7%; transform: scale(.55) rotate(25deg); }
+.blob.b4 { bottom: 3%; left: 16%; transform: rotate(-12deg); } .blob.b5 { top: 30%; left: 62%; transform: scale(.4); }
+.blob.b6 { bottom: -3%; right: 22%; transform: scale(.85) rotate(10deg); }
+
+/* lines - Elegant Black */
+.deco-lines::before { inset: 14px; border: 1px solid rgba(255,255,255,.24); }
+.deco-lines::after { inset: 22px; border: 1px solid rgba(255,255,255,.08); }
+.theme-elegant-black .title { font-weight: 400; letter-spacing: .12em; text-transform: uppercase; }
+.theme-elegant-black .heading { font-weight: 400; font-style: italic; }
+.theme-elegant-black .card, .theme-elegant-black .btn, .theme-elegant-black .photo img { border-radius: 0; }
+
+/* frame - Luxury White */
+.deco-frame::before { inset: 10px; border: 1px solid var(--secondary); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--secondary); }
+.theme-luxury-white .card { border-radius: 2px; background: #fff; }
+.theme-luxury-white .title { font-weight: 400; letter-spacing: -.01em; }
+.theme-luxury-white .heading::after { content: ""; display: block; width: 56px; height: 1px; background: var(--secondary); margin: 12px auto 0; }
+
+/* floral - Floral Garden */
+.theme-floral-garden .card { border-radius: 40px 8px 40px 8px; }
+.theme-floral-garden .title { color: var(--primary); }
+
+/* neon */
+.deco-neon::before { top: 55%; background: linear-gradient(transparent 0 94%, rgba(34,240,255,.45) 94%) 0 0 / 100% 40px, linear-gradient(90deg, transparent 0 96%, rgba(255,47,208,.45) 96%) 0 0 / 60px 100%; transform: perspective(300px) rotateX(55deg) scale(1.6); transform-origin: top; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+.theme-neon-celebration .title { color: #fff; text-shadow: 0 0 6px #fff, 0 0 18px var(--primary), 0 0 42px var(--primary); font-weight: 400; }
+.theme-neon-celebration .heading { color: var(--secondary); text-shadow: 0 0 14px var(--secondary); font-weight: 400; }
